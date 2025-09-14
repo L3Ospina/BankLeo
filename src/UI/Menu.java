@@ -1,42 +1,135 @@
 package UI;
+
 import Services.Bank;
 import model.Account;
 
+import java.util.Optional;
 import java.util.Scanner;
 
-public class Menu {
 
-    //contructor vacio
+public class Menu{
+
+    //contructor vacio por defecto, no es necesario, pero lo pongo
     public Menu(){}
 
-    public void mostrarMenu(){
-        int option;
+    public void mostrarMenu(Bank bank){
+        int option = 0;
         Scanner scanner =  new Scanner(System.in);
-        System.out.println(
-                "1. Crear cuenta\n" +
-                "2. Depositar dinero\n" +
-                "3. Retirar dinero\n" +
-                "4. Transferir dinero\n" +
-                "5. Mostrar cuentas\n" +
-                "6. Salir\n"
-        );
-        option = Integer.parseInt(scanner.nextLine());
-        ejecutarOpciones(option+1);
+
+         do{
+             try {
+                 System.out.println(
+                         //3 comillas, bloque de texto
+                         """ 
+                                 1. Crear cuenta
+                                 2. Depositar dinero
+                                 3. Retirar dinero
+                                 4. Transferir dinero
+                                 5. Mostrar cuentas
+                                 6. Salir
+                                 """
+                 );
+                 //validar
+                 option = leerOpcionSeguro(scanner, "Digite una opcion: ");
+
+                 ejecutarOpciones(option, scanner, bank);
+             }catch (Exception e){
+                 System.out.println("Comando no reconocido" + e);
+             }
+        }while (option != 6);
     }
-    public boolean ejecutarOpciones(int option){
+
+    public void ejecutarOpciones(int option, Scanner scanner, Bank bank){
+        double monto;
+        String fromId,toId;
+        Optional<Account> fromOpt;
+
 
         switch (option){
-            case 1:
+
+            case 1://todo ok
+                System.out.println("Ingrese el nombre del beneficiario: ");
+                bank.createAccount(scanner.nextLine());
+                break;
 
             case 2:
+                System.out.println("Ingrese la cantidad a depositar: ");
+                monto = Double.parseDouble(scanner.nextLine());
+                System.out.println("Ingrese ID de la cuenta: ");
+                fromId = scanner.nextLine();
+
+                //Aun falta verificar qu esea un double valido
+
+                fromOpt = bank.findAccount(fromId);
+                if (fromOpt.isEmpty()){
+                    System.out.println("Error: La cuenta no existe.");
+                    break;
+                }
+
+                fromOpt.get().deposit(monto);
+                break;
 
             case 3:
+                System.out.println("Ingrese la cantidad a retirar: ");
+                monto = Double.parseDouble(scanner.nextLine());
+                System.out.println("Ingrese ID de la cuenta: ");
+                fromId = scanner.nextLine();
+
+                //Aun falta verificar qu esea un double valido
+
+                fromOpt = bank.findAccount(fromId);
+                if (fromOpt.isEmpty()){
+                    System.out.println("Error: La cuenta no existe.");
+                    break;
+                }
+
+                fromOpt.get().withDraw(monto);
+                break;
+
             case 4:
-            case 5:
-            case 6:
+                System.out.println("Ingrese la cantidad a enviar: ");
+                monto = Double.parseDouble(scanner.nextLine());
+
+                System.out.println("ingrese ID de la cuenta de origen: ");
+                fromId = scanner.nextLine();
+
+                System.out.println("ingrese ID de la cuenta destino: ");
+                toId = scanner.nextLine();
+
+                bank.transfer(fromId, toId, monto);
+                break;
+
+            case 5://Cambiar formato out
+                System.out.println("Cuentas existente: ");
+                System.out.println(bank.listAccounts());
+                break;
+
+            case 6://Todo ok
+                System.out.println("Ten un buen dia");
+                break;
+
             default:
                 System.out.println("Opcion fuera de rango");
-                return false;
+                break;
         }
     }
+
+    private int leerOpcionSeguro(Scanner scanner, String mensaje){
+        boolean flag = false;
+        int op = 0;
+
+        while (!flag){
+            System.out.println(mensaje);
+            String input = scanner.nextLine();
+
+            try {
+                op = Integer.parseInt(input);
+                flag = true;
+            }catch (Exception e){
+                System.out.println("Error: ingrese un entero valido.");
+            }
+        }
+        return op;
+    }
+
 }

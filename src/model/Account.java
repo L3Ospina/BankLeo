@@ -22,6 +22,9 @@ public class Account implements AccountOperations {
             return false;
         }
         this.balance += amount;
+
+        System.out.println("Deposito completado con exito\n" +
+                "Nuevo saldo : " + balance);
         return true;
     }
 
@@ -38,6 +41,9 @@ public class Account implements AccountOperations {
         }
 
         this.balance -= amount;
+
+        System.out.println("Retiro completado con exito\n" +
+                "Nuevo saldo : " + balance);
         return true;
     }
 

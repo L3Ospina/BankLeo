@@ -1,13 +1,12 @@
-import Operations.AccountOperations;
 import UI.Menu;
-import model.Account;
 import Services.Bank;
 
 public class main {
     public static void main(String[] args) {
-        System.out.println("Bienvenido al BancoLeo");
+        Bank bank = new Bank();
         Menu menu = new Menu();
-        menu.mostrarMenu();
 
+        System.out.println("Bienvenido al BancoLeo");
+        menu.mostrarMenu(bank);
     }
 }

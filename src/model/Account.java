@@ -69,11 +69,7 @@ public class Account implements AccountOperations {
 
     @Override
     public String toString() {
-        return "Account: " +
-                "id= '" + id + '\'' +
-                ", ownerName= '" + ownerName + '\'' +
-                ", balance= " + balance +
-                '}';
+        return String.format("ID: %s | Dueño: %s | Balance: %.2f", id, ownerName, balance);
     }
 
 

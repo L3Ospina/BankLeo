@@ -13,11 +13,10 @@ public class Menu{
     public Menu(){}
 
     public void mostrarMenu(Bank bank){
-        int option = 0;
+        int option;
         Scanner scanner =  new Scanner(System.in);
 
          do{
-             try {
                  System.out.println(
                          //3 comillas, bloque de texto
                          """ 
@@ -33,11 +32,10 @@ public class Menu{
                  option = leerOpcionSeguro(scanner, "Digite una opcion: ");
 
                  ejecutarOpciones(option, scanner, bank);
-             }catch (Exception e){
-                 System.out.println("Comando no reconocido" + e);
-             }
+
         }while (option != 6);
     }
+
 
     public void ejecutarOpciones(int option, Scanner scanner, Bank bank){
         double monto;
@@ -52,9 +50,8 @@ public class Menu{
                 bank.createAccount(scanner.nextLine());
                 break;
 
-            case 2:
-                System.out.println("Ingrese la cantidad a depositar: ");
-                monto = Double.parseDouble(scanner.nextLine());
+            case 2://todo ok
+                monto = verificarDouble(scanner, "Ingrese la cantidad a depositar: ");
                 System.out.println("Ingrese ID de la cuenta: ");
                 fromId = scanner.nextLine();
 
@@ -69,9 +66,8 @@ public class Menu{
                 fromOpt.get().deposit(monto);
                 break;
 
-            case 3:
-                System.out.println("Ingrese la cantidad a retirar: ");
-                monto = Double.parseDouble(scanner.nextLine());
+            case 3://todo ok
+                monto = verificarDouble(scanner, "Ingrese la cantidad a retirar: ");
                 System.out.println("Ingrese ID de la cuenta: ");
                 fromId = scanner.nextLine();
 
@@ -86,9 +82,8 @@ public class Menu{
                 fromOpt.get().withDraw(monto);
                 break;
 
-            case 4:
-                System.out.println("Ingrese la cantidad a enviar: ");
-                monto = Double.parseDouble(scanner.nextLine());
+            case 4://todo ok
+                monto = verificarDouble(scanner, "Ingrese la cantidad a enviar: ");
 
                 System.out.println("ingrese ID de la cuenta de origen: ");
                 fromId = scanner.nextLine();
@@ -100,20 +95,22 @@ public class Menu{
                 break;
 
             case 5://Cambiar formato out
-                System.out.println("Cuentas existente: ");
-                System.out.println(bank.listAccounts());
+                //System.out.println("Cuentas existente: ");
+                //System.out.println(bank.listAccounts());
+                bank.mostrarCuentas();
                 break;
 
             case 6://Todo ok
                 System.out.println("Ten un buen dia");
                 break;
 
-            default:
+            default://todo ok
                 System.out.println("Opcion fuera de rango");
                 break;
         }
     }
 
+    // <editor-fold Verificaciones>
     private int leerOpcionSeguro(Scanner scanner, String mensaje){
         boolean flag = false;
         int op = 0;
@@ -131,5 +128,25 @@ public class Menu{
         }
         return op;
     }
+
+    private double verificarDouble(Scanner scanner, String mensaje){
+        boolean flag = false;
+        double monto = 0;
+
+        while (!flag){
+            System.out.println(mensaje);
+            String input = scanner.nextLine();
+
+            try {
+                monto = Double.parseDouble(input);
+                flag = true;
+            }catch (Exception e){
+                System.out.println("Error: ingrese un monto valido.");
+            }
+        }
+        return monto;
+    }
+    // </editor-fold>
+
 
 }
